@@ -13,7 +13,7 @@
 
 ## Архитектура
 
-```
+```text
 Frontend (HTML/CSS/JS)
         │ HTTP + WebSocket
         ▼
@@ -37,7 +37,7 @@ FastAPI (routers → services)
 
 ## Структура
 
-```
+```text
 backend/app/
 ├── main.py           # FastAPI
 ├── config.py         # настройки + промпты
@@ -150,4 +150,18 @@ python -m app.main
 ## Лицензия
 
 MIT · Автор: Юрий Аношкин
+```
+
+После замены файла сделайте коммит и отправьте на GitHub:
+
+```powershell
+git add README.md
+git commit -m "Исправлено форматирование README"
+git push origin main
+```
+
+Если снова выскочит ошибка про `fetch first`, выполните:
+```powershell
+git pull origin main --rebase
+git push origin main
 ```
