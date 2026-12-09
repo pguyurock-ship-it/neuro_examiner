@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✦ Нейроэкзаменатор — Дашборд</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <div class="container dashboard-container">
+
+        <nav class="navbar">
+            <div class="logo">✦ НЕЙРО<span class="accent">ЭКЗАМЕНАТОР</span></div>
+            <div class="user-info">
+                <span class="name" id="userName">👤 Загрузка...</span>
+                <div class="avatar" id="userAvatar">??</div>
+                <button class="logout" onclick="localStorage.removeItem('neuro_examiner_user'); window.location.href='/'">⚡ Выйти</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-header">
+            <div>
+                <h1>📊 Дашборд</h1>
+                <div class="subtitle" id="pageSubtitle">Мои результаты</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <span class="badge-role" id="roleBadge">👤 Роль</span>
+                <button class="btn-refresh" onclick="window.loadReport()">🔄 Обновить</button>
+                <a href="javascript:history.back()" class="back-btn">← Назад</a>
+            </div>
+        </div>
+
+        <div id="examList" style="display:none;"></div>
+
+        <div class="info-row" id="infoRow">
+            <span>📅 <span id="infoDate">—</span></span>
+            <span>📚 <span id="infoSubject">—</span></span>
+            <span>👨‍🎓 <span id="infoStudent">—</span></span>
+        </div>
+
+        <div class="report-box" id="reportBox">
+            <div class="loading-text">
+                <div class="spinner"></div>
+                <p>Загрузка отчета...</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script type="module" src="/js/dashboard.js"></script>
+
+</body>
+</html>

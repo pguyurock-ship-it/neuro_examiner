@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✦ Нейроэкзаменатор — Преподаватель</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <nav class="navbar">
+            <div class="logo">✦ НЕЙРО<span class="accent">ЭКЗАМЕНАТОР</span></div>
+            <div class="user-info">
+                <span class="name" id="teacherName">👨‍🏫 Загрузка...</span>
+                <div class="avatar" id="teacherAvatar">ИИ</div>
+                <!-- Кнопка настроек (шестеренка) -->
+                <button class="logout" onclick="openSettingsModal()" style="font-size: 1.2rem; padding: 0 8px; color: var(--text-secondary);" title="Настройки API">⚙️</button>
+                <button class="logout" onclick="handleLogout()">⚡ Выйти</button>
+            </div>
+        </nav>
+
+        <div style="margin-bottom:32px;">
+            <h1 style="font-size:1.8rem; font-weight:600;">📚 Управление предметами</h1>
+            <p style="color:var(--text-secondary);">Создавайте предметы и просматривайте результаты студентов</p>
+        </div>
+
+        <div class="glass-card" style="margin-bottom:32px; padding:28px;">
+            <h2 style="font-size:1.2rem; font-weight:600; margin-bottom:20px;">➕ Создать новый предмет</h2>
+
+            <form id="createSubjectForm" onsubmit="return false;">
+                <div style="margin-bottom:20px;">
+                    <label style="display:block; font-weight:500; margin-bottom:6px; font-size:0.9rem;">
+                        📚 Название предмета
+                    </label>
+                    <div class="input-group" style="margin-bottom:0;">
+                        <input type="text" id="subjectName" placeholder="Например: Проектирование БИС" required>
+                    </div>
+                </div>
+
+                <div style="border-top:1px solid var(--border-glass); margin:20px 0;"></div>
+
+                <div class="level-group">
+                    <div class="level-title">📄 Уровень 1</div>
+                    <div class="level-row">
+                        <div class="input-group">
+                            <span class="label">Описание</span>
+                            <input type="text" id="desc1" placeholder="Основные этапы проектирования" required>
+                        </div>
+                        <div class="input-group">
+                            <span class="label">Файл</span>
+                            <input type="file" id="file1" accept=".txt,.pdf,.docx,.doc" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="level-group">
+                    <div class="level-title">📄 Уровень 2</div>
+                    <div class="level-row">
+                        <div class="input-group">
+                            <span class="label">Описание</span>
+                            <input type="text" id="desc2" placeholder="Логическое проектирование" required>
+                        </div>
+                        <div class="input-group">
+                            <span class="label">Файл</span>
+                            <input type="file" id="file2" accept=".txt,.pdf,.docx,.doc" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="level-group">
+                    <div class="level-title">📄 Уровень 3</div>
+                    <div class="level-row">
+                        <div class="input-group">
+                            <span class="label">Описание</span>
+                            <input type="text" id="desc3" placeholder="Топологическое проектирование" required>
+                        </div>
+                        <div class="input-group">
+                            <span class="label">Файл</span>
+                            <input type="file" id="file3" accept=".txt,.pdf,.docx,.doc" required>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width:auto; padding:14px 40px; margin-top:8px;" onclick="createSubject()">
+                    <span class="glow"></span>
+                    ➕ Создать предмет
+                </button>
+
+                <div id="subjectMessage" style="margin-top:12px; font-size:0.9rem;"></div>
+            </form>
+        </div>
+
+        <div>
+            <h2 style="font-size:1.2rem; font-weight:600; margin-bottom:16px;">📊 Мои предметы</h2>
+            <div id="subjectsList">
+                <div style="text-align:center; padding:30px; color:var(--text-secondary);">
+                    <div style="font-size:2rem; margin-bottom:8px;">⏳</div>
+                    <p>Загрузка предметов...</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Модальное окно настроек -->
+    <div id="settingsModal" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); backdrop-filter: blur(5px); align-items: center; justify-content: center;">
+        <div class="glass-card" style="max-width: 440px; width: 90%; padding: 32px; position: relative;">
+            <span onclick="closeSettingsModal()" style="position: absolute; top: 16px; right: 20px; color: var(--text-secondary); cursor: pointer; font-size: 1.5rem; font-weight: bold;">&times;</span>
+            <h2 style="font-size:1.2rem; font-weight:600; margin-bottom:16px;">⚙️ Настройки LLM (API Ключ)</h2>
+            <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:20px;">
+                Если вы хотите использовать свой ключ ProxyAPI вместо общего, укажите его здесь. Данные хранятся только в памяти сервера и удаляются при выходе.
+            </p>
+            <div class="input-group" style="margin-bottom:12px;">
+                <span class="label">API URL</span>
+                <input type="text" id="llmApiUrl" placeholder="https://api.proxyapi.ru/v1" value="">
+            </div>
+            <div class="input-group" style="margin-bottom:20px;">
+                <span class="label">API KEY</span>
+                <input type="password" id="llmApiKey" placeholder="sk-...">
+            </div>
+            <button class="btn-primary" onclick="saveLLMSettings()" style="width:100%;">💾 Применить</button>
+            <div id="llmSettingsMsg" style="margin-top:12px; font-size:0.85rem; text-align:center;"></div>
+        </div>
+    </div>
+
+    <script type="module" src="/js/teacher.js"></script>
+
+</body>
+</html>

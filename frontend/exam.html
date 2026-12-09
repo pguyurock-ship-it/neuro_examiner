@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✦ Нейроэкзаменатор — Экзамен</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <div class="container exam-container">
+
+        <div class="exam-header">
+            <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+                <a href="/student" class="back-btn">← Назад к предметам</a>
+                <span style="color:var(--text-secondary); font-size:0.85rem;">|</span>
+                <a href="/dashboard?type=student" class="back-btn" style="color:var(--blue-neon);">📊 Мои результаты</a>
+            </div>
+            <div class="exam-status">
+                <span class="badge badge-blue" id="questionBadge">Вопрос 1 из 3</span>
+                <span class="timer">⏱ <span id="timer">00:00</span></span>
+            </div>
+        </div>
+
+        <div style="margin-bottom:16px;">
+            <h1 style="font-size:1.3rem; font-weight:600;" id="examTitle">📝 Экзамен</h1>
+            <p style="color:var(--text-secondary); font-size:0.9rem;" id="examSubject">Предмет: Загрузка...</p>
+        </div>
+
+        <div class="chat-area" id="chatArea">
+            <div class="message system">
+                <div class="text">🔄 Подключение к экзамену...</div>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="messageInput" placeholder="✍️  Введите ваш ответ..." disabled>
+            <button id="sendBtn" disabled onclick="window.sendMessage()">➤</button>
+        </div>
+
+        <div style="margin-top:12px; text-align:center;">
+            <button class="btn-secondary small" onclick="finishExam()" style="width:auto; padding:8px 20px; border-color:var(--pink-neon); color:var(--pink-neon);">
+                ✖ Завершить экзамен досрочно
+            </button>
+        </div>
+
+    </div>
+
+    <script type="module" src="/js/exam.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✦ Нейроэкзаменатор — Студент</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <nav class="navbar">
+            <div class="logo">✦ НЕЙРО<span class="accent">ЭКЗАМЕНАТОР</span></div>
+            <div class="user-info">
+                <span class="name" id="studentName">👨‍🎓 Загрузка...</span>
+                <div class="avatar" id="studentAvatar">ПП</div>
+                <!-- Кнопка настроек (шестеренка) -->
+                <button class="logout" onclick="openSettingsModal()" style="font-size: 1.2rem; padding: 0 8px; color: var(--text-secondary);" title="Настройки API">⚙️</button>
+                <button class="logout" onclick="handleLogout()">⚡ Выйти</button>
+            </div>
+        </nav>
+
+        <div style="margin-bottom:32px;">
+            <h1 style="font-size:1.8rem; font-weight:600;">📚 Личный кабинет студента</h1>
+            <p style="color:var(--text-secondary);">Выберите предмет для сдачи экзамена или посмотрите результаты</p>
+        </div>
+
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="number blue" id="statAvailable">0</div>
+                <div class="label">📚 Доступно предметов</div>
+            </div>
+            <div class="stat-card">
+                <div class="number green" id="statCompleted">0</div>
+                <div class="label">✅ Сдано экзаменов</div>
+            </div>
+            <div class="stat-card">
+                <div class="number gold" id="statInProgress">0</div>
+                <div class="label">⏳ В процессе</div>
+            </div>
+            <div class="stat-card">
+                <div class="number pink" id="statAverage">0</div>
+                <div class="label">⭐ Средний балл</div>
+            </div>
+        </div>
+
+        <div id="subjectsList">
+            <div style="text-align:center; padding:30px; color:var(--text-secondary);">
+                <div style="font-size:2rem; margin-bottom:8px;">⏳</div>
+                <p>Загрузка предметов...</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Модальное окно настроек -->
+    <div id="settingsModal" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); backdrop-filter: blur(5px); align-items: center; justify-content: center;">
+        <div class="glass-card" style="max-width: 440px; width: 90%; padding: 32px; position: relative;">
+            <span onclick="closeSettingsModal()" style="position: absolute; top: 16px; right: 20px; color: var(--text-secondary); cursor: pointer; font-size: 1.5rem; font-weight: bold;">&times;</span>
+            <h2 style="font-size:1.2rem; font-weight:600; margin-bottom:16px;">⚙️ Настройки LLM (API Ключ)</h2>
+            <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:20px;">
+                Если вы хотите использовать свой ключ ProxyAPI вместо общего, укажите его здесь. Данные хранятся только в памяти сервера и удаляются при выходе.
+            </p>
+            <div class="input-group" style="margin-bottom:12px;">
+                <span class="label">API URL</span>
+                <input type="text" id="llmApiUrl" placeholder="https://api.proxyapi.ru/v1" value="">
+            </div>
+            <div class="input-group" style="margin-bottom:20px;">
+                <span class="label">API KEY</span>
+                <input type="password" id="llmApiKey" placeholder="sk-...">
+            </div>
+            <button class="btn-primary" onclick="saveLLMSettings()" style="width:100%;">💾 Применить</button>
+            <div id="llmSettingsMsg" style="margin-top:12px; font-size:0.85rem; text-align:center;"></div>
+        </div>
+    </div>
+
+    <script type="module" src="/js/student.js"></script>
+
+</body>
+</html>

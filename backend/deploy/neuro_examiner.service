@@ -1,0 +1,21 @@
+[Unit]
+Description=NeuroExaminer FastAPI Service
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/neuro_examiner/backend
+EnvironmentFile=/opt/neuro_examiner/backend/.env
+ExecStart=/opt/neuro_examiner/backend/.venv/bin/gunicorn app.main:app \
+    -k uvicorn.workers.UvicornWorker \
+    -w 2 \
+    --bind 127.0.0.1:8000 \
+    --timeout 120 \
+    --access-logfile - \
+    --error-logfile -
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
